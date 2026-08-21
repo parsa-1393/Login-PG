@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nightfall Login</title>
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #08070b;
+    color: white;
+    overflow: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -30px;
+    background:
+        linear-gradient(rgba(8,5,10,.35), rgba(8,5,10,.7)),
+        url("data:image/webp;base64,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") center / cover;
+    filter: blur(15px);
+    transform: scale(1.08);
+    z-index: -2;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at 50% 45%, rgba(255,78,32,.12), transparent 45%);
+    z-index: -1;
+}
+
+.card {
+    width: min(450px, 90vw);
+    padding: 42px;
+    border-radius: 28px;
+    background: rgba(17,13,19,.68);
+    border: 1px solid rgba(255,126,79,.25);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 30px 80px rgba(0,0,0,.65);
+}
+
+.badge {
+    width: 58px;
+    height: 58px;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    background: rgba(255,76,31,.12);
+    border: 1px solid rgba(255,112,65,.3);
+    font-size: 27px;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-size: 31px;
+    margin-bottom: 9px;
+}
+
+.subtitle {
+    color: #aaa0a8;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 30px;
+}
+
+.field {
+    margin-bottom: 19px;
+}
+
+.field label {
+    display: block;
+    margin: 0 0 8px 3px;
+    font-size: 12px;
+    color: #c7bbc1;
+    letter-spacing: .5px;
+}
+
+.input-box {
+    position: relative;
+}
+
+.icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #ff8058;
+    font-size: 14px;
+    z-index: 2;
+}
+
+input {
+    width: 100%;
+    height: 52px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,.1);
+    outline: none;
+    background: rgba(0,0,0,.25);
+    color: white;
+    padding: 0 16px 0 44px;
+    transition: .25s;
+}
+
+input:focus {
+    border-color: rgba(255,101,59,.7);
+    box-shadow: 0 0 0 4px rgba(255,75,30,.08);
+}
+
+input::placeholder {
+    color: #70676d;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 3px 2px 22px;
+    font-size: 12px;
+    color: #999097;
+}
+
+.row a {
+    color: #ff936c;
+    text-decoration: none;
+}
+
+.login {
+    width: 100%;
+    height: 52px;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    color: white;
+    font-weight: 700;
+    font-size: 15px;
+    background: linear-gradient(135deg, #d93616, #ff6d35);
+    box-shadow: 0 12px 30px rgba(225,57,20,.25);
+    transition: .2s;
+}
+
+.login:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 24px 0;
+    color: #746b72;
+    font-size: 11px;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: rgba(255,255,255,.08);
+}
+
+.signup {
+    text-align: center;
+    font-size: 12px;
+    color: #8f858c;
+}
+
+.signup span {
+    color: #ff8c63;
+}
+
+#message {
+    text-align: center;
+    min-height: 18px;
+    margin-top: 13px;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="badge">🌙</div>
+
+    <h1>Enter the Night</h1>
+    <p class="subtitle">
+        Sign in to access your private space.
+    </p>
+
+    <form id="loginForm">
+
+        <div class="field">
+            <label>USERNAME</label>
+
+            <div class="input-box">
+                <span class="icon">●</span>
+                <input type="text" placeholder="Your username" required>
+            </div>
+        </div>
+
+        <div class="field">
+            <label>PASSWORD</label>
+
+            <div class="input-box">
+                <span class="icon">◆</span>
+                <input type="password" placeholder="Your password" required>
+            </div>
+        </div>
+
+        <div class="row">
+            <span>Protected connection</span>
+            <a href="#" onclick="return false;">Forgot password?</a>
+        </div>
+
+        <button class="login" type="submit">Sign In →</button>
+
+        <div id="message"></div>
+    </form>
+
+    <div class="divider">OR</div>
+
+    <div class="signup">
+        New here? <span>Create an account</span>
+    </div>
+
+</div>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    document.getElementById("message").textContent = "Welcome back ✦";
+    document.getElementById("message").style.color = "#ff956e";
+});
+</script>
+
+</body>
+</html>
